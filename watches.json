@@ -25,6 +25,20 @@
       "cinemas": "all"
     },
     {
+      "id": "you-can-see-everything",
+      "movie": {
+        "vox": [
+          "you-can-see-everything"
+        ],
+        "scene": []
+      },
+      "match": [
+        "see",
+        "everything"
+      ],
+      "cinemas": "all"
+    },
+    {
       "id": "avengers-almaza-premium",
       "kind": "seat",
       "site": "vox",
