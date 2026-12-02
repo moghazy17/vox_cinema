@@ -670,12 +670,18 @@
       "scene:district-5:20261223:08:00 PM:Standard & Deluxe": "20261223",
       "scene:district-5:20261223:11:45 PM:Standard & Deluxe": "20261223",
       "scene:district-5:20261223:12:00 PM:Standard & Deluxe": "20261223"
+    },
+    "you-can-see-everything": {
+      "scene:district-5:20261202:01:30 PM:Premiere": "20261202"
     }
   },
   "movie_listed": {
     "avengers-doomsday": [
       "scene:cairo-festival-city:avengers-doomsday-infinity-vision-sx-4dx",
       "scene:district-5:avengers-doomsday-infinity-vision-sx-4dx"
+    ],
+    "you-can-see-everything": [
+      "scene:district-5:you-can-see-everything"
     ]
   },
   "notified_for": {
