@@ -780,21 +780,6 @@
       "scene:district-5:20261223:12:00 PM:Standard & Deluxe": "20261223"
     },
     "you-can-see-everything": {
-      "scene:cairo-festival-city:20261208:02:00 PM:Standard": "20261208",
-      "scene:cairo-festival-city:20261208:05:15 PM:Standard": "20261208",
-      "scene:cairo-festival-city:20261208:10:30 AM:Standard": "20261208",
-      "scene:cairo-festival-city:20261209:02:00 PM:Standard": "20261209",
-      "scene:cairo-festival-city:20261209:05:15 PM:Standard": "20261209",
-      "scene:cairo-festival-city:20261209:10:30 AM:Standard": "20261209",
-      "scene:district-5:20261208:02:00 PM:Standard & Deluxe": "20261208",
-      "scene:district-5:20261208:03:30 PM:Standard & Deluxe": "20261208",
-      "scene:district-5:20261208:10:30 AM:Standard & Deluxe": "20261208",
-      "scene:district-5:20261209:02:00 PM:Standard & Deluxe": "20261209",
-      "scene:district-5:20261209:03:30 PM:Standard & Deluxe": "20261209",
-      "scene:district-5:20261209:10:30 AM:Standard & Deluxe": "20261209",
-      "scene:district-5:20261210:02:00 PM:Standard & Deluxe": "20261210",
-      "scene:district-5:20261210:05:30 PM:Standard & Deluxe": "20261210",
-      "scene:district-5:20261210:10:30 AM:Standard & Deluxe": "20261210",
       "scene:district-5:20261211:02:00 PM:Standard & Deluxe": "20261211",
       "scene:district-5:20261211:05:30 PM:Standard & Deluxe": "20261211",
       "scene:district-5:20261211:10:30 AM:Standard & Deluxe": "20261211",
@@ -803,7 +788,9 @@
       "scene:district-5:20261212:10:30 AM:Standard & Deluxe": "20261212",
       "scene:district-5:20261213:02:00 PM:Standard & Deluxe": "20261213",
       "scene:district-5:20261213:05:30 PM:Standard & Deluxe": "20261213",
-      "scene:district-5:20261213:10:30 AM:Standard & Deluxe": "20261213"
+      "scene:district-5:20261213:10:30 AM:Standard & Deluxe": "20261213",
+      "scene:district-5:20261214:02:00 PM:Standard & Deluxe": "20261214",
+      "scene:district-5:20261214:10:30 AM:Standard & Deluxe": "20261214"
     }
   },
   "movie_listed": {
