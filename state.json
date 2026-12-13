@@ -780,17 +780,11 @@
       "scene:district-5:20261223:12:00 PM:Standard & Deluxe": "20261223"
     },
     "you-can-see-everything": {
-      "scene:district-5:20261211:02:00 PM:Standard & Deluxe": "20261211",
-      "scene:district-5:20261211:05:30 PM:Standard & Deluxe": "20261211",
-      "scene:district-5:20261211:10:30 AM:Standard & Deluxe": "20261211",
-      "scene:district-5:20261212:02:00 PM:Standard & Deluxe": "20261212",
-      "scene:district-5:20261212:05:30 PM:Standard & Deluxe": "20261212",
-      "scene:district-5:20261212:10:30 AM:Standard & Deluxe": "20261212",
-      "scene:district-5:20261213:02:00 PM:Standard & Deluxe": "20261213",
-      "scene:district-5:20261213:05:30 PM:Standard & Deluxe": "20261213",
-      "scene:district-5:20261213:10:30 AM:Standard & Deluxe": "20261213",
       "scene:district-5:20261214:02:00 PM:Standard & Deluxe": "20261214",
-      "scene:district-5:20261214:10:30 AM:Standard & Deluxe": "20261214"
+      "scene:district-5:20261214:10:30 AM:Standard & Deluxe": "20261214",
+      "scene:district-5:20261215:02:00 PM:Standard & Deluxe": "20261215",
+      "scene:district-5:20261215:05:30 PM:Standard & Deluxe": "20261215",
+      "scene:district-5:20261215:10:30 AM:Standard & Deluxe": "20261215"
     }
   },
   "movie_listed": {
