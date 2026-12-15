@@ -727,6 +727,7 @@
       "scene:cairo-festival-city:20261216:02:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:02:30 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:03:00 PM:Premiere": "20261216",
+      "scene:cairo-festival-city:20261216:03:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:04:00 PM3D:ScreenX": "20261216",
       "scene:cairo-festival-city:20261216:04:00 PM:Premiere": "20261216",
       "scene:cairo-festival-city:20261216:04:00 PM:ScreenX": "20261216",
@@ -734,11 +735,13 @@
       "scene:cairo-festival-city:20261216:05:15 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:05:30 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:06:00 PM:Premiere": "20261216",
+      "scene:cairo-festival-city:20261216:06:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:08:00 PM3D:ScreenX": "20261216",
       "scene:cairo-festival-city:20261216:08:00 PM:ScreenX": "20261216",
       "scene:cairo-festival-city:20261216:08:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:08:30 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:09:00 PM:Premiere": "20261216",
+      "scene:cairo-festival-city:20261216:09:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:10:15 AM:Premiere": "20261216",
       "scene:cairo-festival-city:20261216:10:30 AM:Premiere": "20261216",
       "scene:cairo-festival-city:20261216:10:30 AM:Standard": "20261216",
@@ -880,9 +883,12 @@
       "scene:cairo-festival-city:20261223:12:00 PM3D:ScreenX": "20261223",
       "scene:cairo-festival-city:20261223:12:00 PM:Premiere": "20261223",
       "scene:cairo-festival-city:20261223:12:00 PM:ScreenX": "20261223",
+      "scene:district-5:20261216:01:45 PM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:02:00 PM:Standard & Deluxe": "20261216",
+      "scene:district-5:20261216:03:00 PM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:04:00 PM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:05:00 PM:Standard & Deluxe": "20261216",
+      "scene:district-5:20261216:06:00 PM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:08:00 PM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:10:30 AM:Standard & Deluxe": "20261216",
       "scene:district-5:20261216:11:00 AM:Standard & Deluxe": "20261216",
@@ -959,7 +965,8 @@
       "0047-281308",
       "0047-281337",
       "0047-281309",
-      "0047-281304"
+      "0047-281304",
+      "0047-281305"
     ]
   }
 }
