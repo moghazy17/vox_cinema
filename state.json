@@ -750,6 +750,7 @@
       "scene:cairo-festival-city:20261216:08:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:08:30 PM:4DX": "20261216",
       "scene:cairo-festival-city:20261216:08:30 PM:Standard": "20261216",
+      "scene:cairo-festival-city:20261216:08:45 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:09:00 PM:Premiere": "20261216",
       "scene:cairo-festival-city:20261216:09:00 PM:Standard": "20261216",
       "scene:cairo-festival-city:20261216:09:30 PM:Standard": "20261216",
@@ -1109,7 +1110,9 @@
       "0047-276777",
       "0047-281308",
       "0047-276801",
-      "0047-281309"
+      "0047-281309",
+      "0047-281336",
+      "0047-281337"
     ]
   }
 }
