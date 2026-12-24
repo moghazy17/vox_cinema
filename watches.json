@@ -39,6 +39,19 @@
       "cinemas": "all"
     },
     {
+      "id": "dune-part-three",
+      "movie": {
+        "vox": [
+          "dune-part-three"
+        ],
+        "scene": []
+      },
+      "match": [
+        "dune"
+      ],
+      "cinemas": "all"
+    },
+    {
       "id": "avengers-almaza-premium",
       "kind": "seat",
       "site": "vox",
