@@ -136,6 +136,7 @@ class MovieWatch:
     channels: list[str] = field(default_factory=lambda: ["telegram", "discord"])
     mention: list[str] = field(default_factory=list)
     match: dict[str, list[str]] = field(default_factory=dict)
+    experiences: list[str] = field(default_factory=list)  # empty means every Experience
 
 
 @dataclass(frozen=True)
@@ -402,12 +403,20 @@ def load_watches(path: Path, default_timezone: str = "Africa/Cairo") -> "list[Wa
                     until = date.fromisoformat(e["until"].strip())
                 except (ValueError, AttributeError) as exc:
                     raise RuntimeError(f"{where}: until must be YYYY-MM-DD, got {e['until']!r}") from exc
+            experiences = e.get("experiences", [])
+            if "experiences" in e:
+                if seat:
+                    raise RuntimeError(f"{where}: experiences is only supported on Movie watches")
+                if (not isinstance(experiences, list) or not experiences or
+                        any(not isinstance(word, str) or not word.strip() for word in experiences)):
+                    raise RuntimeError(f"{where}: experiences must be a non-empty list of non-empty strings")
             channels, mention = parse_channels_and_mentions(e, where)
             cls = SeatWatch if seat else MovieWatch
             watches.append(cls(id=wid, movie=movie, timezone=tz, cinemas=cinemas, until=until,
-                               channels=channels, mention=mention, match=match, **(seat or {})))
+                               channels=channels, mention=mention, match=match,
+                               experiences=experiences, **(seat or {})))
             continue
-        if "cinemas" in e or "until" in e or "match" in e:
+        if "cinemas" in e or "until" in e or "match" in e or "experiences" in e:
             raise RuntimeError(f"{where}: cannot mix Date watch and Movie watch shapes")
 
         site = str(e.get("site") or "").strip().lower()
@@ -1181,6 +1190,14 @@ def filter_cinemas(watch: MovieWatch, site: Site, showtimes: list[Showtime], url
     return selected
 
 
+def filter_experiences(watch: MovieWatch, showtimes: list[Showtime]) -> list[Showtime]:
+    """Keep Experiences whose label contains any wanted name, so `IMAX` covers `IMAX 3D`."""
+    if not watch.experiences:
+        return showtimes
+    return [st for st in showtimes
+            if any(matches_movie("", st.experience, [word]) for word in watch.experiences)]
+
+
 def new_showtimes(showtimes: list[Showtime], alerted: dict, target: date) -> list[Showtime]:
     new = []
     for st in showtimes:
@@ -1321,11 +1338,15 @@ def run_movie_watch(watch: MovieWatch, fetch: Callable[[str, dict], str], state:
                 try:
                     showtimes = fetch_showtimes(watch, site, source, fetch, discovery, target, slug)
                     selected = filter_cinemas(watch, site, showtimes, date_url)
+                    selected = filter_experiences(watch, selected)
                     for st in new_showtimes(selected, alerted, target):
                         groups.setdefault(st.cinema, {}).setdefault(target, {}).setdefault(st.experience, []).append(st)
                 except Exception as exc:
                     log.error("[%s] failed %s: %s", watch.id, date_url, exc)
                     failures.append(f"{date_url}: {exc}")
+    if watch.experiences:
+        # A listing says nothing about its Experiences, so a heads-up could be off-target.
+        alerts, listed = [], list(state.get("movie_listed", {}).get(watch.id, []))
     proposed = state
     if listed != state.get("movie_listed", {}).get(watch.id, []):
         proposed = {**state, "movie_listed": {**state.get("movie_listed", {}), watch.id: listed}}

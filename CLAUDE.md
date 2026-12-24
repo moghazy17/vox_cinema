@@ -111,6 +111,9 @@ Load-bearing details that aren't obvious from the code:
   Heads-up Alerts exclude explicit slugs; `movie_listed` stores `{watch_id: ["site:cinema:slug"]}`
   (`site` in the Cinema position for VOX). Keep these identities indefinitely and commit them
   only after delivery, alongside `movie_alerted`.
+- **`experiences` filters after parsing.** An optional Movie watch list (e.g. `["IMAX"]`),
+  matched as a case-insensitive part of the Experience label. Filtered-out Showtimes are not
+  recorded in state, and heads-up Alerts are suppressed because listings carry no Experience.
 - **Movie watch discovery and identity matter.** VOX's cinema-less movie showtimes page supplies
   the date picker; each date page lists Cinemas, filtered after parsing. VOX `data-id` is the
   Showtime identity even when Not bookable. Scene discovers dates per Cinema; its identity combines

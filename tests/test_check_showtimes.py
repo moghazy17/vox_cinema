@@ -258,6 +258,8 @@ def test_repo_watches_file_is_valid():
     assert seats.start_date == date(2026, 12, 16) and seats.end_date == date(2026, 12, 18)
     assert seats.earliest == "18:00" and seats.category == "Premium" and seats.min_free == 2
     assert seats.channels == ["telegram", "discord"]
+    dune = by_id["dune-part-three"]
+    assert dune.cinemas == "all" and dune.experiences == ["IMAX"]
 
 
     # The VOX watches are fixed-date and get retired once their date passes, so
@@ -2010,3 +2012,38 @@ def test_seat_watch_temporarily_unavailable_plan_is_skipped_without_failure_or_s
     assert not alerts and not failures
     assert proposed == state  # neither re-armed nor fired: we simply don't know yet
     assert "temporarily unavailable" in caplog.text
+
+
+# ------------------------------------------------------------------ experiences
+
+
+@pytest.mark.parametrize("wanted,labels", [
+    (["imax"], ["IMAX", "IMAX 3D"]), (["gold", "4DX"], ["GOLD", "4DX"]), ([], None)])
+def test_filter_experiences_matches_part_of_label(tmp_path, wanted, labels):
+    from check_showtimes import filter_experiences
+    watch = _movie_watch(tmp_path, **({"experiences": wanted} if wanted else {}))
+    every = ["Standard", "MAX", "IMAX", "IMAX 3D", "GOLD", "4DX"]
+    showtimes = [Showtime(time="7:30pm", href="x", experience=label) for label in every]
+    assert [st.experience for st in filter_experiences(watch, showtimes)] == (labels or every)
+
+
+def test_run_movie_watch_alerts_only_on_wanted_experiences(tmp_path):
+    watch = _movie_watch(tmp_path, movie={"vox": []}, match={"vox": ["doomsday infinity"]}, experiences=["IMAX"])
+    pages = {**_listing_pages_vox(), **_movie_pages()}
+    alerts, proposed, failures = run_watch(watch, _fixture_fetch(pages), {}, MOVIE_NOW)
+    assert not failures
+    assert (alerts, proposed) == ([], {})  # these pages have MAX, but no IMAX; no heads-up either
+
+    watch = _movie_watch(tmp_path, movie={"vox": []}, match={"vox": ["doomsday infinity"]}, experiences=["MAX"])
+    alerts, proposed, failures = run_watch(watch, _fixture_fetch(pages), {}, MOVIE_NOW)
+    assert not failures and len(alerts) == 1
+    text = alerts[0].texts["telegram"]
+    assert "<b>MAX</b>" in text and "<b>Standard</b>" not in text and "just listed" not in text
+    assert "movie_listed" not in proposed
+    assert 0 < len(proposed["movie_alerted"]["avengers"]) < 82
+
+
+@pytest.mark.parametrize("experiences", [[], "IMAX", [""], [1], None])
+def test_movie_watch_rejects_invalid_experiences(tmp_path, experiences):
+    with pytest.raises(RuntimeError, match="experiences must be"):
+        _movie_watch(tmp_path, experiences=experiences)

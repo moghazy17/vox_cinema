@@ -206,7 +206,9 @@ Encore, so choose the more specific keyword.
 
 When a matched movie is first Listed, a short heads-up Alert links to its movie page, even
 before Showtimes exist. This happens once per Scene Cinema and once site-wide for VOX;
-explicit slugs never produce heads-up Alerts. `until` is optional and stops the Watch after
+explicit slugs never produce heads-up Alerts. Set `"experiences": ["IMAX"]` to be alerted only
+about those screen formats; names ignore case and match part of the label (`IMAX` covers
+`IMAX 3D`). These Watches send no heads-up Alerts, since a listing doesn't say its formats. `until` is optional and stops the Watch after
 that date. Movie watches wait for Bookable Showtimes before sending Showtime Alerts; `target` and `notify_on` belong to
 Date watches. Both kinds accept `channels`, `mention`, and `timezone`.
 

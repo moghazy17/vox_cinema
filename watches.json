@@ -49,7 +49,10 @@
       "match": [
         "dune"
       ],
-      "cinemas": "all"
+      "cinemas": "all",
+      "experiences": [
+        "IMAX"
+      ]
     },
     {
       "id": "avengers-almaza-premium",
