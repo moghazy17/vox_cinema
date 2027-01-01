@@ -242,32 +242,13 @@ def test_repo_watches_file_is_valid():
     """The committed watches.json must actually load — it's what production runs on."""
     watches = load_watches(REPO_ROOT / "watches.json", "Africa/Cairo")
     by_id = {w.id: w for w in watches}
-    avengers = by_id["avengers-doomsday"]
-    assert isinstance(avengers, MovieWatch)
-    assert avengers.movie == {"vox": ["avengers-doomsday", "avengers-doomsday-infinity-vision"],
-                              "scene": []}
-    assert avengers.match == {"scene": ["doomsday"], "vox": ["doomsday"]}
-    assert avengers.cinemas == "all"
-    assert avengers.channels == ["telegram", "discord"]
-    from check_showtimes import SeatWatch
-    seats = by_id["avengers-almaza-premium"]
-    assert isinstance(seats, SeatWatch)
-    assert seats.site == "vox" and seats.cinema_slug == "city-centre-almaza"
-    assert seats.movie == {"vox": ["avengers-doomsday", "avengers-doomsday-infinity-vision"]}
-    assert seats.match == {"vox": ["doomsday"]}
-    assert seats.start_date == date(2026, 12, 16) and seats.end_date == date(2026, 12, 18)
-    assert seats.earliest == "18:00" and seats.category == "Premium" and seats.min_free == 2
-    assert seats.channels == ["telegram", "discord"]
-
-
-    # The VOX watches are fixed-date and get retired once their date passes, so
-    # assert their shape rather than any one date — pinning a specific date here
-    # fails the suite the moment a spent watch is cleaned out of watches.json.
-    vox = [w for w in watches if isinstance(w, Watch) and w.site == "vox"]
-    assert vox, "at least one VOX watch must stay configured"
-    for w in vox:
-        assert w.cinema_slug, f"{w.id}: VOX watches require a cinema_slug"
-        assert w.notify_on == "bookable", f"{w.id}: VOX watches alert on bookable"
+    assert set(by_id) == {"dune-part-three"}
+    dune = by_id["dune-part-three"]
+    assert isinstance(dune, MovieWatch)
+    assert dune.movie == {"vox": ["dune-part-three"], "scene": []}
+    assert dune.match == {"scene": ["dune"], "vox": ["dune"]}
+    assert dune.cinemas == "all"
+    assert dune.channels == ["telegram", "discord"]
 
 
 # ------------------------------------------------------------------ notify triggers
