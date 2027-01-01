@@ -11,7 +11,12 @@
       "match": [
         "dune"
       ],
-      "cinemas": "all"
+      "cinemas": [
+        "district-5",
+        "cairo-festival-city",
+        "city-centre-almaza",
+        "mall-of-egypt"
+      ]
     }
   ]
 }

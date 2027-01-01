@@ -247,7 +247,9 @@ def test_repo_watches_file_is_valid():
     assert isinstance(dune, MovieWatch)
     assert dune.movie == {"vox": ["dune-part-three"], "scene": []}
     assert dune.match == {"scene": ["dune"], "vox": ["dune"]}
-    assert dune.cinemas == "all"
+    # Every known Cinema except City Centre Alexandria.
+    known = {slug for site in SITES.values() for slug in site.cinema_names}
+    assert set(dune.cinemas) == known - {"city-centre-alexandria"}
     assert dune.channels == ["telegram", "discord"]
 
 
